@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <HTML lang="ru">
 <HEAD>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <TITLE>Valve Corporation и платформа Steam</TITLE>
     <style>
@@ -45,6 +46,8 @@
             justify-content: center;
             align-items: center;
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
         .slide-charts {
@@ -60,81 +63,110 @@
             justify-content: space-between;
             align-items: center;
             text-align: left;
-            gap: 20px;
-            padding: 20px;
+            gap: 0;
+            padding: 0;
         }
 
         .slide-split .slide-text {
-            flex: 1 1 50%;
-            width: 50%;
-            max-width: 50%;
-            padding: 20px;
+            flex: 0 0 30%;
+            width: 30%;
+            max-width: 30%;
+            padding: 20px 0 20px 20px;
         }
 
         .slide-split .slide-text p {
-            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-size: clamp(1.4rem, 2.5vw, 2.2rem);
             line-height: 1.4;
             max-width: 100%;
         }
 
+        .slide-4 .slide-text h2 {
+            font-size: clamp(2rem, 3.5vw, 3rem);
+        }
+
+        .slide-4 .slide-text ul li {
+            font-size: clamp(1.4rem, 2.2vw, 2rem);
+            line-height: 1.4;
+            padding: 12px 0 12px 36px;
+        }
+
         .slide-split .slide-image {
-            flex: 1 1 50%;
-            width: 50%;
-            max-width: 50%;
+            flex: 0 0 70%;
+            width: 70%;
+            max-width: 70%;
             display: flex;
-            justify-content: flex-end;
+            justify-content: center;
             align-items: center;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
         }
-
-        @keyframes fadeScaleIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.85) translateY(20px);
-                filter: brightness(0.5);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-                filter: brightness(1);
-            }
-        }
-
-        @keyframes fadeInColor {
-            0% {
-                filter: grayscale(100%) brightness(0.4);
-                opacity: 0.3;
-                transform: scale(0.95);
-            }
-            100% {
-                filter: grayscale(0%) brightness(1);
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .slide-split .slide-image img,
-        .chart-item .chart-image {
-            animation: fadeScaleIn 1.5s ease-out forwards;
-        }
-
-        .fade-image {
-            animation: fadeInColor 2s ease-out forwards !important;
-        }
-
-        .chart-item:nth-child(1) .chart-image { animation-delay: 0.1s; }
-        .chart-item:nth-child(2) .chart-image { animation-delay: 0.2s; }
-        .chart-item:nth-child(3) .chart-image { animation-delay: 0.3s; }
-        .chart-item:nth-child(4) .chart-image { animation-delay: 0.4s; }
-        .chart-item:nth-child(5) .chart-image { animation-delay: 0.5s; }
-        .chart-item:nth-child(6) .chart-image { animation-delay: 0.6s; }
 
         .slide-split .slide-image img {
-            max-width: 100%;
-            max-height: 80vh;
+            width: 70%;
+            max-width: 70%;
             height: auto;
             border-radius: 8px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
             object-fit: contain;
+        }
+
+        /* Движение справа налево (для слайдов 2, 4, 8) */
+        @keyframes slideRightToLeft {
+            0% {
+                transform: translateX(100%);
+            }
+            50% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Движение слева направо (для слайдов 3, 5, 7) */
+        @keyframes slideLeftToRight {
+            0% {
+                transform: translateX(-100%);
+            }
+            50% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Движение вверх-вниз (для 6 слайда) */
+        @keyframes slideUpDown {
+            0% {
+                transform: translateY(100%);
+            }
+            50% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        /* Слайды 2, 4, 8 — справа налево */
+        .slide-2 .slide-image img,
+        .slide-4 .slide-image img,
+        .slide-8 .slide-image img {
+            animation: slideRightToLeft 5s ease-in-out infinite;
+        }
+
+        /* Слайды 3, 5, 7 — слева направо */
+        .slide-3 .slide-image img,
+        .slide-5 .slide-image img,
+        .slide-7 .slide-image img {
+            animation: slideLeftToRight 5s ease-in-out infinite;
+        }
+
+        /* 6 слайд — бесконечное движение вверх-вниз */
+        .slide-6 .slide-image img {
+            animation: slideUpDown 5s ease-in-out infinite;
         }
 
         .slide h1 {
@@ -366,8 +398,15 @@
                 max-width: 100%;
                 justify-content: center;
             }
+            .slide-split .slide-text {
+                padding: 20px;
+            }
             .slide-split .slide-text p {
                 font-size: clamp(1.4rem, 5vw, 2rem);
+            }
+            .slide-split .slide-image img {
+                width: 90%;
+                max-width: 90%;
             }
         }
 
@@ -383,6 +422,10 @@
             }
             .chart-item .chart-image {
                 height: 180px;
+            }
+            .slide-split .slide-image img {
+                width: 100%;
+                max-width: 100%;
             }
             .scroll-control {
                 bottom: 10px;
@@ -411,7 +454,7 @@
         </div>
 
         <!-- Слайд 2 -->
-        <div class="slide slide-split">
+        <div class="slide slide-split slide-2">
             <div class="slide-text">
                 <p>Цифровой магазин Steam от Valve доминирует на рынке дистрибуции игр уже два десятилетия, удерживая аудиторию в 130 млн пользователей.</p>
             </div>
@@ -421,44 +464,59 @@
         </div>
 
         <!-- Слайд 3 -->
-        <div class="slide">
-            <h2>Задача:</h2>
-            <p>Проанализировать стратегию развития Valve Corporation, выявить ключевые факторы успеха платформы Steam и определить её влияние на глобальную индустрию компьютерных игр.</p>
-        </div>
-
-        <!-- Слайд 4 -->
-        <div class="slide">
-            <h2>Задачи исследования</h2>
-            <ul>
-                <li>1. Изучить историю.</li>
-                <li>2. Проанализировать бизнес-модель Steam.</li>
-                <li>3. Рассмотреть влияние платформ.</li>
-                <li>4. Оценить основные вызовы.</li>
-                <li>5. Сформулировать прогноз дальнейшего развития экосистемы.</li>
-            </ul>
-        </div>
-
-        <!-- Слайд 5 -->
-        <div class="slide">
-            <h2>Гипотеза</h2>
-            <div class="highlight-box">
-                <p>Успех Valve обусловлен не только преимуществом первопроходца, но и экосистемой с мощным сетевым эффектом, пользовательским контентом и высокими издержками переключения, обеспечивающими устойчивость даже перед финансово сильными конкурентами.</p>
+        <div class="slide slide-split slide-3">
+            <div class="slide-text">
+                <h2>Задача:</h2>
+                <p>Проанализировать стратегию развития Valve Corporation, выявить ключевые факторы успеха платформы Steam и определить её влияние на глобальную индустрию компьютерных игр.</p>
+            </div>
+            <div class="slide-image">
+                <img src="https://s.fotora.ru/0ae579d003907cd3.jpeg" alt="Иллюстрация к задаче">
             </div>
         </div>
 
-        <!-- Слайд 6 -->
-        <div class="slide slide-split">
+        <!-- Слайд 4 -->
+        <div class="slide slide-split slide-4">
+            <div class="slide-text">
+                <h2>Задачи исследования</h2>
+                <ul>
+                    <li>1. Изучить историю.</li>
+                    <li>2. Проанализировать бизнес-модель Steam.</li>
+                    <li>3. Рассмотреть влияние платформ.</li>
+                    <li>4. Оценить основные вызовы.</li>
+                    <li>5. Сформулировать прогноз дальнейшего развития экосистемы.</li>
+                </ul>
+            </div>
+            <div class="slide-image">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Steam_logo.svg/1280px-Steam_logo.svg.png" alt="Логотип Steam">
+            </div>
+        </div>
+
+        <!-- Слайд 5 -->
+        <div class="slide slide-split slide-5">
+            <div class="slide-text">
+                <h2>Гипотеза</h2>
+                <div class="highlight-box">
+                    <p>Успех Valve обусловлен не только преимуществом первопроходца, но и экосистемой с мощным сетевым эффектом, пользовательским контентом и высокими издержками переключения, обеспечивающими устойчивость даже перед финансово сильными конкурентами.</p>
+                </div>
+            </div>
+            <div class="slide-image">
+                <img src="https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_6819d5d385ba840132621b98_6819d5de2aa01d156e8bd13e/scale_1200" alt="Иллюстрация к гипотезе">
+            </div>
+        </div>
+
+        <!-- Слайд 6: движение вверх-вниз, без выцветания -->
+        <div class="slide slide-split slide-6">
             <div class="slide-text">
                 <h2>Этапы развития игрового рынка: от физических носителей к цифре</h2>
                 <p>До широкополосного интернета рынок контролировался производителями физических носителей, что создавало высокие издержки для разработчиков. Steam, запущенный в 2003 году, стал цифровым ответом на эти вызовы, снизив порог входа и обеспечив мгновенную доставку.</p>
             </div>
             <div class="slide-image">
-                <img src="https://s.fotora.ru/83ca7e4244625813.jpeg" alt="Иллюстрация этапов развития" class="fade-image">
+                <img src="https://s.fotora.ru/83ca7e4244625813.jpeg" alt="Иллюстрация этапов развития">
             </div>
         </div>
 
         <!-- Слайд 7 -->
-        <div class="slide slide-split">
+        <div class="slide slide-split slide-7">
             <div class="slide-text">
                 <h2>Сетевые эффекты как барьер входа для конкурентов</h2>
                 <p>Теория сетевых эффектов объясняет монополизацию платформ. Косвенный сетевой эффект Steam привлекает разработчиков обширной аудиторией, что создаёт естественный барьер входа, делая отказ от платформы экономически нецелесообразным даже при 30-процентной комиссии.</p>
@@ -469,7 +527,7 @@
         </div>
 
         <!-- Слайд 8 -->
-        <div class="slide slide-split">
+        <div class="slide slide-split slide-8">
             <div class="slide-text">
                 <h2>Анализ деятельности Valve и экосистемы Steam</h2>
                 <p>Основанная в 1996 году Гейбом Ньюэллом, Valve добилась успеха с Half-Life, а в 2003-м запустила Steam. Принудительная установка с Half-Life 2 обеспечила массовость, позже экосистему укрепили пользовательский контент и Steam Deck.</p>
@@ -484,27 +542,27 @@
             <h2>Наши итоги нашего опроса:</h2>
             <div class="charts-grid">
                 <div class="chart-item">
-                    <div class="chart-title">Самая популярная игра от VALVE❓</div>
+                    <div class="chart-title">Самая популярная игра от VALVE</div>
                     <img src="https://s.fotora.ru/f3b8de05be549e94.png" alt="Диаграмма: Самая популярная игра от VALVE" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">Когда вышла первая игра от VALVE в Steam❓</div>
+                    <div class="chart-title">Когда вышла первая игра от VALVE в Steam</div>
                     <img src="https://s.fotora.ru/dbe9715b7f2a63dd.png" alt="Диаграмма: Когда вышла первая игра от VALVE в Steam" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">В каком году была основана компания VALVE❓</div>
+                    <div class="chart-title">В каком году была основана компания VALVE</div>
                     <img src="https://s.fotora.ru/10e5c8fb639353bf.png" alt="Диаграмма: В каком году была основана компания VALVE" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">Кто создал VALVE❓</div>
+                    <div class="chart-title">Кто создал VALVE</div>
                     <img src="https://s.fotora.ru/5e56ace01c669536.png" alt="Диаграмма: Кто создал VALVE" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">Кто такой Pudge из DOTA 2❓</div>
+                    <div class="chart-title">Кто такой Pudge из DOTA 2</div>
                     <img src="https://s.fotora.ru/e85100d269e7f9f0.png" alt="Диаграмма: Кто такой Pudge из DOTA 2" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">Кто самый популярный стример по играм от VALVE❓</div>
+                    <div class="chart-title">Кто самый популярный стример по играм от VALVE</div>
                     <img src="https://s.fotora.ru/849b102f8915eb58.png" alt="Диаграмма: Кто самый популярный стример по играм от VALVE" class="chart-image">
                 </div>
             </div>
@@ -515,27 +573,27 @@
             <h2>Результаты опроса (продолжение)</h2>
             <div class="charts-grid">
                 <div class="chart-item">
-                    <div class="chart-title">В какой стране находится компания VALVE❓</div>
+                    <div class="chart-title">В какой стране находится компания VALVE</div>
                     <img src="https://s.fotora.ru/542630bdf0129537.png" alt="Диаграмма: В какой стране находится компания VALVE" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">Сколько работает людей в VALVE❓ (примерно)</div>
+                    <div class="chart-title">Сколько работает людей в VALVE (примерно)</div>
                     <img src="https://s.fotora.ru/ed698901fa9b1502.png" alt="Диаграмма: Сколько работает людей в VALVE" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">В каком году создали Steam❓</div>
+                    <div class="chart-title">В каком году создали Steam</div>
                     <img src="https://s.fotora.ru/61f6dcaf5102a8d6.png" alt="Диаграмма: В каком году создали Steam" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">Какая первая игра появилась от компании VALVE на платформе Steam❓</div>
+                    <div class="chart-title">Какая первая игра появилась от компании VALVE на платформе Steam</div>
                     <img src="https://s.fotora.ru/fecce211851ce1fe.png" alt="Диаграмма: Какая первая игра появилась от компании VALVE на платформе Steam" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">Какой игры НЕ является VALVE создателем❓</div>
+                    <div class="chart-title">Какой игры НЕ является VALVE создателем</div>
                     <img src="https://s.fotora.ru/f33710b0d6c54697.png" alt="Диаграмма: Какой игры НЕ является VALVE создателем" class="chart-image">
                 </div>
                 <div class="chart-item">
-                    <div class="chart-title">Что НЕ производит VALVE❓</div>
+                    <div class="chart-title">Что НЕ производит VALVE</div>
                     <img src="https://s.fotora.ru/20c9d080aeefe88d.png" alt="Диаграмма: Что НЕ производит VALVE" class="chart-image">
                 </div>
             </div>
